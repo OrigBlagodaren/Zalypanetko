@@ -2,13 +2,13 @@ name: Build Linux x86 SO
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Install 32-bit compiler
         run: sudo apt-get update && sudo apt-get install -y g++-multilib
       - name: Compile hassle_bridge.so
-        run: g++ -m32 -std=c++20 -O2 -shared -fPIC bridge.cpp -o hassle_bridge.so -ldl
+        run: g++ -m32 -std=c++20 -O2 -shared -fPIC -static-libgcc -static-libstdc++ bridge.cpp -o hassle_bridge.so -ldl
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
