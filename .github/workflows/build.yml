@@ -1,16 +1,16 @@
-name: Build Proxy DLL
+name: Build Linux x86 SO
 on: [push, workflow_dispatch]
 jobs:
-  build_win:
+  build:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install MinGW x64
-        run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64
-      - name: Compile version.dll
-        run: x86_64-w64-mingw32-g++ -std=c++20 -O2 -shared -static -static-libgcc -static-libstdc++ version_proxy.cpp -o version.dll -lws2_32
-      - name: Upload version.dll
+      - name: Install 32-bit compiler
+        run: sudo apt-get update && sudo apt-get install -y g++-multilib
+      - name: Compile hassle_bridge.so
+        run: g++ -m32 -std=c++20 -O2 -shared -fPIC -static-libgcc -static-libstdc++ bridge.cpp -o hassle_bridge.so -ldl
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: win_version_dll
-          path: version.dll
+          name: hassle_bridge
+          path: hassle_bridge.so
